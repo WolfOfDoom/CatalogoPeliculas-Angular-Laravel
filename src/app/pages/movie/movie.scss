@@ -1,0 +1,89 @@
+/* === Detalle Yume Nikki === */
+
+.movie {
+    padding: clamp(1rem, 2vw, 2rem);
+    display: grid;
+    gap: 1rem;
+    position: relative;
+}
+
+.movie .wrap {
+    display: grid;
+    gap: 1.2rem;
+    grid-template-columns: minmax(210px, 260px) 1fr;
+    align-items: start;
+}
+
+/* póster tamaño agradable */
+.movie img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    background: #201a33;
+    transition: transform .25s ease, filter .25s ease;
+}
+
+.movie img:hover {
+    transform: translateY(-3px);
+    filter: saturate(112%);
+}
+
+.movie .info {
+    display: grid;
+    gap: .65rem;
+    background: linear-gradient(180deg, #15142acc 0%, #0f0f1fcc 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(6px);
+}
+
+.movie h1 {
+    margin: 0 0 .3rem;
+    font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+    text-shadow: 0 0 10px rgba(200, 107, 255, .22);
+}
+
+.movie h3 {
+    margin-top: .8rem;
+    color: var(--neon);
+}
+
+.movie ul {
+    padding-left: 1.2rem;
+    color: var(--muted);
+}
+
+.movie p {
+    margin: .1rem 0;
+    color: var(--muted);
+}
+
+.movie a[routerLink] {
+    color: var(--neon-2);
+    text-decoration: none;
+    font-weight: 700;
+    border-bottom: 2px solid transparent;
+
+    &:hover {
+        border-color: var(--neon-2);
+    }
+}
+
+.object-fit-cover {
+    object-fit: cover;
+}
+
+@media (max-width: 820px) {
+    .movie .wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .movie img {
+        height: 320px;
+    }
+}

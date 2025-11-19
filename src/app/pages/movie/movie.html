@@ -1,0 +1,44 @@
+<!-- src/app/pages/movie/movie.html -->
+<section class="mx-auto-max py-4" *ngIf="movie">
+    <h1 class="mb-3">{{ movie.title }}</h1>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <img class="movie-poster" [src]="normalizeCover(movie.cover)" (error)="onImgError($event)"
+                [alt]="movie.title" />
+        </div>
+
+        <div class="col-md-8">
+            <p><strong>Año:</strong> {{ movie.year }}</p>
+            <p><strong>Sinopsis:</strong></p>
+            <p>{{ movie.synopsis }}</p>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <!-- Editar (puntos 4 y 7) -->
+                <a [routerLink]="['/movies', movie.id, 'edit']" class="btn btn-primary">
+                    Editar
+                </a>
+
+                <!-- Eliminar con confirmación (puntos 4, 6 y 9) -->
+                <button type="button" class="btn btn-outline-danger" (click)="onDelete()">
+                    Eliminar
+                </button>
+
+                <!-- Regresar al catálogo (punto 4) -->
+                <a routerLink="/movies" class="btn btn-outline-light">
+                    Regresar al catálogo
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section *ngIf="!movie && !loading && !error" class="py-4">
+    <div class="alert alert-warning">
+        No se encontró la película solicitada.
+    </div>
+    <a routerLink="/movies" class="btn btn-outline-light">Regresar al catálogo</a>
+</section>
+
+<div *ngIf="loading" class="alert alert-dark">Cargando película…</div>
+<div *ngIf="error" class="alert alert-danger">{{ error }}</div>

@@ -1,0 +1,18 @@
+<header class="app-navbar navbar navbar-dark">
+  <div class="container-fluid d-flex justify-content-between align-items-center">
+    <a class="navbar-brand app-logo" routerLink="/">🎬 Catálogo</a>
+
+    <nav class="nav nav-pills gap-3">
+      <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        INICIO
+      </a>
+      <a class="nav-link" routerLink="/catalogo" routerLinkActive="active">
+        CATÁLOGO
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main class="app-main container-fluid py-4">
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,659 @@
+/* =========================================================
+   Catálogo de Películas — styles.scss (Dark + Bootstrap 5)
+   Limpio, responsivo y sin pelearse con .navbar/.table/etc.
+   ========================================================= */
+
+/* 1) Fuente y tokens del tema */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+:root {
+    /* Base */
+    --bg: #0b0c0f;
+    --bg-2: #111218;
+    --bg-card: #15161b;
+    --text: #f2f3f5;
+    --muted: #a9b0ba;
+
+    /* Acentos */
+    --primary: #a47bff;
+    /* morado cálido */
+    --accent: #ffc107;
+    /* dorado para títulos/acciones */
+    --info: #4cc9f0;
+    --success: #22c55e;
+    --danger: #ef4444;
+
+    /* Bordes y sombras */
+    --border: rgba(255, 255, 255, .08);
+    --shadow-sm: 0 6px 18px rgba(0, 0, 0, .35);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, .55);
+
+    /* Radios / gaps */
+    --radius: 14px;
+    --gap: 1.25rem;
+}
+
+/* 2) Reset suave + tipografía */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Mejor contraste al seleccionar texto */
+::selection {
+    background: rgba(164, 123, 255, .35);
+    color: #fff;
+}
+
+/* 3) Layout: navbar fija + footer pegado abajo (si lo usas) */
+main {
+    flex: 1 0 auto;
+}
+
+footer {
+    flex-shrink: 0;
+}
+
+.with-fixed-nav {
+    padding-top: 64px;
+}
+
+/* usa esta clase en body o wrapper si navbar es fixed-top */
+
+/* 4) Enlaces y textos */
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: #d3b9ff;
+    text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    color: var(--text);
+    letter-spacing: .2px;
+    margin-top: 0;
+}
+
+/* Título principal */
+.main-title {
+    font-weight: 800;
+    font-size: clamp(1.6rem, 2vw + 1rem, 2.6rem);
+    text-align: center;
+    margin: 1rem 0 1.25rem;
+    text-shadow: 0 0 14px rgba(164, 123, 255, .2);
+}
+
+/* Títulos de películas / cards */
+.movie-title,
+.card-title {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: clamp(1.05rem, .5vw + 1rem, 1.25rem);
+    margin-bottom: .35rem;
+}
+
+.movie-subtext,
+.text-dim,
+small,
+.text-body-secondary {
+    color: var(--muted) !important;
+}
+
+/* 5) Navbar Bootstrap (oscura, limpia, responsive) */
+.navbar {
+    background: linear-gradient(90deg, #101114 0%, #0c0d10 100%) !important;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .6);
+    backdrop-filter: saturate(140%) blur(6px);
+}
+
+.navbar-brand {
+    color: var(--primary) !important;
+    font-weight: 800;
+    letter-spacing: .4px;
+}
+
+.nav-link {
+    color: #d7d8da !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary) !important;
+}
+
+/* 6) Cards (películas) */
+.card,
+.backdrop {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.poster,
+.card .ratio {
+    overflow: hidden;
+    border-top-left-radius: calc(var(--radius) - 2px);
+    border-top-right-radius: calc(var(--radius) - 2px);
+}
+
+.poster img,
+.card .ratio img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.movie-card .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 7) Grid responsive para cards (sin media queries rígidos) */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--gap);
+    align-items: stretch;
+}
+
+/* 8) Tablas oscuras (si usas listado tipo table) */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--bg-2);
+}
+
+.table thead th {
+    border-bottom: 1px solid var(--border) !important;
+}
+
+.table tbody tr {
+    transition: background-color .12s ease;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(255, 255, 255, .04);
+}
+
+/* 9) Formularios en dark */
+.form-control,
+.form-select {
+    background-color: #1a1b20;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 .2rem rgba(164, 123, 255, .22);
+}
+
+/* 10) Botones y badges */
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    filter: brightness(1.08);
+}
+
+.badge {
+    border-radius: 999px;
+}
+
+/* 11) Scrollbar discreto (Chromium/Firefox) */
+@supports (scrollbar-color: auto) {
+    * {
+        scrollbar-color: rgba(255, 255, 255, .25) transparent;
+        scrollbar-width: thin;
+    }
+}
+
+::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, .2);
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, .35);
+}
+
+/* 12) A11y y motion */
+:focus-visible {
+    outline: 3px solid rgba(164, 123, 255, .6);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* 13) Modo del SO (por si el usuario impone dark): ya estamos en dark, solo sube contraste */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --border: rgba(255, 255, 255, .12);
+    }
+}
+
+/* 14) Utilidades rápidas */
+.text-gold {
+    color: var(--accent) !important;
+}
+
+.rounded-xl {
+    border-radius: 20px;
+}
+
+.shadow-deep {
+    box-shadow: var(--shadow-lg);
+}
+
+.container-narrow {
+    max-width: 1100px;
+    margin-inline: auto;
+}
+
+/* Fondo DARK global que gana a Bootstrap */
+html,
+body {
+    background:
+        radial-gradient(1200px 600px at 10% -10%, #1b1828 0%, transparent 55%),
+        radial-gradient(1200px 600px at 90% -10%, #161a2b 0%, transparent 55%),
+        #0b0c0f !important;
+    color: #f1f3f5 !important;
+    min-height: 100vh;
+}
+
+/* Navbar a juego */
+.navbar {
+    background: linear-gradient(90deg, #101114 0%, #0c0d10 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .6);
+}
+
+/* === Texto claro global === */
+body,
+html {
+    color: #f1f3f5 !important;
+}
+
+/* === Títulos === */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+/* === Texto de párrafos y descripciones === */
+p,
+span,
+li,
+.text-body,
+.card-text {
+    color: #d0d3d8 !important;
+}
+
+/* === Enlaces === */
+a,
+.nav-link {
+    color: #a47bff !important;
+}
+
+a:hover,
+.nav-link:hover {
+    color: #d0b8ff !important;
+
+}
+
+/* === Card Titles (título de películas) === */
+.card-title {
+    color: #ffc107 !important;
+    font-weight: 700;
+}
+
+/* === Subtextos secundarios === */
+small,
+.text-muted,
+.movie-subtext {
+    color: #b5bac1 !important;
+}
+
+/* 🔮 Elimina las líneas de los enlaces */
+a,
+a:hover,
+a:focus,
+a:active {
+    text-decoration: none !important;
+    border: none !important;
+    outline: none !important;
+}
+
+/* Para asegurar que tampoco salga en links dentro de botones o secciones */
+a.btn,
+.btn a {
+    text-decoration: none !important;
+}
+
+/* Opcional: mejora el hover sin línea, con brillo */
+a:hover {
+    color: #d0b8ff !important;
+    text-shadow: 0 0 6px rgba(164, 123, 255, 0.45);
+}
+
+/* Relación 2:3 para posters (Bootstrap no trae ratio-2x3) */
+.ratio-2x3 {
+    --bs-aspect-ratio: calc(3 / 2 * 100%);
+}
+
+/* Por si algún navegador pasa del object-fit en img */
+.object-fit-cover {
+    object-fit: cover;
+}
+
+/* ==== Palette & tokens (modo oscuro) ==== */
+:root {
+    --bg-0: #0f1117;
+    /* fondo base */
+    --bg-1: #12141c;
+    /* paneles/cards */
+    --bg-2: #171a23;
+    /* panel hover */
+    --ink-1: #e9e9f1;
+    /* texto alto contraste */
+    --ink-2: #b9bed1;
+    /* texto secundario */
+    --ink-3: #9096ab;
+    /* muted */
+    --brand: #a98cfb;
+    /* morado “acciones” */
+    --brand-600: #8e72ff;
+    --brand-700: #6a54e8;
+    --ok: #2ecc71;
+    /* verde OK */
+    --ok-700: #1ea55a;
+    --ok-800: #178b4b;
+    --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+
+/* ==== 1) Fondo sin banding (degradado + “ruido” sutil) ==== */
+/* Capa 1: degradado grande (sin cortes) */
+/* ===== Fondo sin banding (versión estable) ===== */
+
+/* 1) Fondo base sólido en html/body */
+html,
+body {
+    background: #0f1117;
+    /* base sólida */
+    min-height: 100%;
+}
+
+/* 2) Degradado grande, fijo y sin "attachment: fixed" */
+html::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    /* detrás de todo */
+    pointer-events: none;
+    /* Degradados enormes para suavidad + capa lineal */
+    background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(169, 140, 251, .18), rgba(169, 140, 251, 0) 60%),
+        radial-gradient(900px 500px at 85% 10%, rgba(46, 204, 113, .10), rgba(46, 204, 113, 0) 55%),
+        linear-gradient(180deg, #0f1117 0%, #0f1118 40%, #10121a 60%, #0f1117 100%);
+}
+
+/* 3) Ruido sutil para eliminar banding del todo */
+html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .06;
+    /* ajusta 0.04–0.08 a gusto */
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'>\
+<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter>\
+<rect width='100%' height='100%' filter='url(%23n)' opacity='0.30'/>\
+</svg>");
+}
+
+/* 4) Si algún contenedor tenía su propio background, que no tape el canvas */
+main,
+.app,
+.container {
+    background: transparent !important;
+    position: relative;
+    z-index: 0;
+    /* contenido sobre el fondo fijo */
+}
+
+/* (opcional) Cuando una card hace hover con transform, asegúrate de que no fuerce capas raras */
+.card,
+.movie-card {
+    will-change: transform;
+}
+
+
+/* Capa 2: ruido procedural (SVG) para romper banding */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .06;
+    /* sube/baja si quieres más/menos grano */
+    background-image: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'>\
+<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter>\
+<rect width='100%' height='100%' filter='url(%23n)' opacity='0.30'/>\
+</svg>");
+    mix-blend-mode: soft-light;
+    z-index: 0;
+}
+
+/* Contenedores principales por encima del ruido */
+.app,
+main,
+.container,
+.centrado {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==== 2) Tarjetas & textos más legibles ==== */
+.card,
+.noticia,
+.movie-card {
+    background: var(--bg-1);
+    border: 1px solid rgba(255, 255, 255, .06);
+    box-shadow: var(--shadow);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.card:hover,
+.noticia:hover,
+.movie-card:hover {
+    transform: translateY(-2px);
+    background: var(--bg-2);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, .45);
+}
+
+h1,
+.display-4,
+.titulo {
+    color: var(--ink-1);
+    letter-spacing: .3px;
+    text-shadow: 0 2px 16px rgba(169, 140, 251, .15);
+}
+
+.text-muted,
+.card-subtitle,
+small,
+.muted {
+    color: var(--ink-3) !important;
+}
+
+/* Posters consistentes */
+.movie-poster {
+    width: 100%;
+    height: 420px;
+    /* ajusta al gusto */
+    object-fit: cover;
+    border-radius: .75rem .75rem 0 0;
+    display: block;
+}
+
+/* ==== 3) Formularios (editar/agregar) ==== */
+.form-wrap,
+.form-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .02), rgba(255, 255, 255, .00)), var(--bg-1);
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: .9rem;
+    box-shadow: var(--shadow);
+}
+
+label {
+    color: var(--ink-2);
+    font-weight: 600;
+    letter-spacing: .2px;
+}
+
+.form-control,
+.form-select,
+input[type="text"],
+input[type="number"],
+textarea {
+    color: var(--ink-1);
+    background-color: #141823;
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: .7rem;
+    padding: .85rem 1rem;
+}
+
+.form-control::placeholder {
+    color: var(--ink-3);
+}
+
+.form-control:focus,
+.form-select:focus {
+    color: var(--ink-1);
+    background-color: #151a25;
+    border-color: var(--brand-600);
+    box-shadow: 0 0 0 .25rem rgba(169, 140, 251, .15);
+}
+
+/* ==== 4) Botones (CTA y acciones) ==== */
+/* Botón “+ Agregar película”: variante .btn-cta */
+.btn-cta {
+    --grad-a: #170361;
+    --grad-b: #515208;
+    color: #eae6ff;
+    font-weight: 700;
+    letter-spacing: .2px;
+    border: 0;
+    border-radius: .9rem;
+    padding: .7rem 1.1rem;
+    background-image: linear-gradient(135deg, var(--grad-a), var(--grad-b));
+    box-shadow: 0 10px 24px rgba(183, 148, 33, 0.3);
+    transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+}
+
+.btn-cta:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px rgba(183, 161, 33, 0.38);
+}
+
+.btn-cta:active {
+    transform: translateY(0);
+}
+
+/* Botón primario (guardar/actualizar) siguiendo marca morada */
+.btn-primary {
+    color: #fff !important;
+    background-image: linear-gradient(135deg, var(--brand-600), var(--brand-700));
+    border: 0;
+    border-radius: .8rem;
+    box-shadow: 0 10px 24px rgba(138, 102, 255, .28);
+}
+
+.btn-primary:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 12px 28px rgba(138, 102, 255, .36);
+}
+
+.btn-outline-light {
+    color: var(--ink-2);
+    border-color: rgba(255, 255, 255, .18);
+}
+
+.btn-outline-light:hover {
+    color: #111;
+    background: #e9e9f1;
+}
+
+/* Mini utilidades */
+.rounded-xl {
+    border-radius: 1rem;
+}
+
+.mx-auto-max {
+    max-width: 1100px;
+    margin-inline: auto;
+}

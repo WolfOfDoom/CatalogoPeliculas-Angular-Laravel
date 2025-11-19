@@ -1,0 +1,136 @@
+/* styles.scss (o global) */
+:root {
+    --bg-base: #0c0e13;
+    /* color sólido de fondo */
+}
+
+/* Capa 1: resplandor arriba
+   Capa 2: degradado suave inicial
+   Capa 3: color sólido para todo lo demás */
+html,
+body {
+    min-height: 100%;
+    background-color: var(--bg-base);
+    background-image:
+        radial-gradient(1200px 700px at 50% -200px, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 60%),
+        linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, 0) 300px);
+    background-repeat: no-repeat, no-repeat;
+    /* <- clave */
+    background-position: 50% 0, 50% 0;
+    background-size: 1600px 900px, 100% 300px;
+    /* alto suficiente para que no “corte” */
+    background-attachment: fixed, fixed;
+    /* evita que se “mueva” al hacer scroll */
+}
+
+.movies {
+    padding: clamp(1rem, 2vw, 2rem);
+    min-height: 100dvh;
+}
+
+.movies h1 {
+    font-size: clamp(1.2rem, 2.4vw, 2rem);
+    margin: .5rem 0 1rem;
+    text-shadow: 0 0 12px rgba(111, 241, 255, .25);
+}
+
+.grid {
+    display: grid;
+    gap: clamp(.8rem, 1.6vw, 1.2rem);
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    align-items: stretch;
+}
+
+/* tarjeta con glass + borde pixelado sutil */
+.card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, filter .2s ease;
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 60px rgba(200, 107, 255, .25);
+        border-color: color-mix(in srgb, var(--neon) 35%, var(--border));
+        filter: saturate(110%);
+    }
+
+    /* marco pseudo-pixel */
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border: 3px solid transparent;
+        border-image: repeating-linear-gradient(90deg, var(--neon) 0 6px, transparent 6px 12px) 1;
+        opacity: .12;
+        pointer-events: none;
+    }
+
+    img {
+        width: 100%;
+        aspect-ratio: 2/3;
+        object-fit: cover;
+        display: block;
+        background: #201a33;
+        filter: contrast(1.02) saturate(1.05);
+    }
+
+    .body {
+        padding: .9rem .95rem 1.1rem;
+        display: grid;
+        gap: .55rem;
+        align-content: start;
+
+        h2 {
+            margin: .25rem 0 .1rem;
+            font-size: 1rem;
+        }
+
+        h2 small {
+            font-size: .85rem;
+            color: var(--muted);
+        }
+
+        p {
+            margin: 0;
+            color: var(--muted);
+            font-size: .9rem;
+        }
+
+        a {
+            justify-self: start;
+            margin-top: .2rem;
+            font-size: .9rem;
+            font-weight: 700;
+            border-bottom: 2px solid transparent;
+            transition: transform .15s ease, border-color .15s ease;
+
+            &:hover {
+                transform: translateY(-1px);
+                border-color: var(--neon-2);
+            }
+        }
+    }
+}
+
+.object-fit-cover {
+    object-fit: cover;
+}
+
+
+/* brillo suave en imágenes al focus keyboard */
+.card :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon) 40%, transparent);
+    border-radius: 6px;
+}
+
+@media (max-width: 760px) {
+    .card .body {
+        padding: .8rem .85rem 1rem;
+    }
+}

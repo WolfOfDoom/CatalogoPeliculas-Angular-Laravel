@@ -1,0 +1,24 @@
+.app-nav {
+    background: #111;
+    color: #fff;
+    padding: .85rem 1rem;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+
+    a {
+        color: #fff;
+        text-decoration: none;
+        opacity: .9;
+        font-weight: 600;
+
+        &:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        &.active {
+            text-decoration: underline;
+        }
+    }
+}
